@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sipariş & Stok Yönetimi</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>📦 Sipariş ve Stok Yönetim Paneli</h1>
+            <p>Admin Dashboard</p>
+        </header>
+
+        <div class="stats-grid">
+            <div class="card stat-card">
+                <h3>Toplam Ürün</h3>
+                <span id="total-products">0</span>
+            </div>
+            <div class="card stat-card">
+                <h3>Toplam Sipariş</h3>
+                <span id="total-orders">0</span>
+            </div>
+            <div class="card stat-card">
+                <h3>Kayıtlı Kullanıcı</h3>
+                <span id="total-users">0</span>
+            </div>
+        </div>
+
+        <div class="grid-layout">
+            <!-- Ürünler Paneli -->
+            <section class="card">
+                <div class="card-header">
+                    <h2>Ürünler</h2>
+                    <button id="btn-add-product" class="btn primary small">+ Yeni Ürün</button>
+                </div>
+                <div class="table-container">
+                    <table id="products-table">
+                        <thead>
+                            <tr>
+                                <th>Ürün Adı</th>
+                                <th>Fiyat</th>
+                                <th>Stok</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <!-- Basit Ekleme Formu (Modal yerine inline toggle yapılabilir ama şimdilik prompt ile hızlı çözüm) -->
+            </section>
+
+            <!-- Sipariş Oluşturma Paneli -->
+            <section class="card">
+                <div class="card-header">
+                    <h2>Sipariş Oluştur</h2>
+                </div>
+                <form id="order-form">
+                    <div class="form-group">
+                        <label>Kullanıcı Seçin</label>
+                        <select id="user-select" required>
+                            <option value="">Yükleniyor...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Ürün Seçin</label>
+                        <select id="product-select" required>
+                            <option value="">Yükleniyor...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Adet</label>
+                        <input type="number" id="order-quantity" min="1" value="1" required>
+                    </div>
+                    <button type="submit" class="btn success full-width">Siparişi Onayla</button>
+                    <div id="order-message" class="message"></div>
+                </form>
+            </section>
+        </div>
+
+        <div class="full-width-section">
+            <section class="card">
+                <div class="card-header">
+                    <h2>Son Siparişler</h2>
+                    <button id="btn-refresh-orders" class="btn secondary small">Yenile</button>
+                </div>
+                <div class="table-container">
+                    <table id="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Sipariş ID</th>
+                                <th>Kullanıcı</th>
+                                <th>Ürün</th>
+                                <th>Adet</th>
+                                <th>Tutar</th>
+                                <th>Durum</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+    </div>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="card-header">
+                <h2>Yeni Ürün Ekle</h2>
+            </div>
+            <form id="product-form">
+                <div class="form-group">
+                    <label>Ürün Adı</label>
+                    <input type="text" id="prod-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Fiyat (TL)</label>
+                    <input type="number" id="prod-price" required>
+                </div>
+                <div class="form-group">
+                    <label>Stok</label>
+                    <input type="number" id="prod-stock" value="10" required>
+                </div>
+                <div class="form-group">
+                    <label>Açıklama</label>
+                    <input type="text" id="prod-desc" value="Yeni Ürün">
+                </div>
+                <button type="submit" class="btn primary full-width">Kaydet</button>
+            </form>
+        </div>
+    </div>
+    <script src="client.js"></script>
+</body>
+
+</html>

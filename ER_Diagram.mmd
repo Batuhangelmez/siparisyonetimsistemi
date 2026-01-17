@@ -1,0 +1,31 @@
+erDiagram
+    User ||--o{ Order : places
+    Product ||--o{ Order : contains
+    
+    User {
+        ObjectId _id PK
+        String name
+        String email
+        String password
+        String role "admin/customer"
+        Date createdAt
+    }
+
+    Product {
+        ObjectId _id PK
+        String name
+        String description
+        Number price
+        Number stock
+        Date createdAt
+    }
+
+    Order {
+        ObjectId _id PK
+        ObjectId user FK
+        ObjectId product FK
+        Number quantity
+        Number totalPrice
+        String status "pending/completed/canceled"
+        Date createdAt
+    }
